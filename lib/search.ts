@@ -25,9 +25,10 @@ export async function searchDishes(user: User, f: Filters) {
          AND ($10::int IS NULL OR d.spice_level >= $10)
      ) x
      WHERE ($11::int IS NULL OR eta_minutes <= $11)
-     ORDER BY rating DESC, price LIMIT 10`,
+     ORDER BY rating DESC, price LIMIT 500`,
     [user.lat, user.lng, user.city, user.diet, blocked, f.cuisine ?? null, f.veg ?? false,
      f.maxPrice ?? null, f.minRating ?? null, f.minSpice ?? null, f.maxEta ?? null]
   );
   return rows;
 }
+
