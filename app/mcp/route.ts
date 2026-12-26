@@ -3,7 +3,7 @@ import { WebStandardStreamableHTTPServerTransport } from "@modelcontextprotocol/
 import { z } from "zod";
 import { getUser } from "@/lib/auth";
 import { setCartItem, viewCart } from "@/lib/cart";
-import { db } from "@/lib/db";
+import { getMenu } from "@/lib/menu";
 import { cancelOrder, placeOrder, previewOrder, trackOrder } from "@/lib/orders";
 import { searchDishes } from "@/lib/search";
 
@@ -47,21 +47,7 @@ function buildServer(user: any) {
     description: "Menu of one restaurant, showing only dishes safe for the user.",
     inputSchema: { restaurantId: z.string() },
     outputSchema: { isOpen: z.boolean(), dishes: z.array(dish) },
-  }, ({ restaurantId }) => run(async () => {
-    const { rows: [r] } = await db.query("SELECT is_open FROM restaurants WHERE id = $1", [restaurantId]);
-    if (!r) throw new Error("Restaurant not found");
-    const blocked = user.allergens.map((a: string) => a.toLowerCase().replace(/s+$/, ""));
-    const { rows } = await db.query(
-      `SELECT id, name, price, spice_level FROM dishes WHERE restaurant_id = $1
-         AND ($2 <> 'veg' OR veg_type = 'veg')
-         AND ($2 <> 'jain' OR (veg_type = 'veg' AND jain_friendly))
-         AND ($2 <> 'eggetarian' OR veg_type IN ('veg', 'egg'))
-         AND NOT EXISTS (SELECT 1 FROM unnest(allergens) a WHERE rtrim(lower(a), 's') = ANY($3::text[]))
-       ORDER BY id`,
-      [restaurantId, user.diet, blocked]
-    );
-    return { isOpen: r.is_open, dishes: rows };
-  }));
+  }, ({ restaurantId }) => run(() => getMenu(user, restaurantId)));
 
   server.registerTool("add_to_cart", {
     description: "Set the quantity of a dish in the cart. Quantity 0 removes it.",
@@ -106,4 +92,5 @@ export async function POST(req: Request) {
   await buildServer(user).connect(transport);
   return transport.handleRequest(req);
 }
+
 

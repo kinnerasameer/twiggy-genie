@@ -26,13 +26,13 @@ Returns {"token":"..."}. Send it as `Authorization: Bearer <token>`.
 | Item | Status |
 |---|---|
 | M1 Auth and profile | Sign up, log in, profile set at sign up (no edit screen) |
-| M2 Commerce API | Search, cart, orders, status simulator. Menus are served through the MCP get_menu tool. No cuisine or menu page |
+| M2 Commerce API | Search, cart, orders, status simulator. REST: /api/restaurants, /api/menu, /api/search, /api/cart, /api/orders |
 | M3 MCP server | 8 tools with input and output schemas, per-user token, confirmation id required |
 | M4 Genie agent | Chat with tool calls and live cart |
 | M5 Guardrails | Allergen, diet, closed restaurant, confirmation and above-2000 checks in code. Descriptions are never sent to the model |
 | M6 Evals | `scripts/eval.mjs` |
 | Good to have / bonus | Not built (tool calls are shown, but replies do not stream) |
-| Automated unit tests | Not written |
+| Tests | 5 API safety tests: `node --test scripts/safety.test.mjs` with the server running. No unit tests |
 
 ## Eval results (28 of 40 intents)
 
@@ -48,7 +48,7 @@ Run with the local server: `node scripts/eval.mjs`. Success is judged by simple 
 
 The second column is not a fresh full run: only the 10 failed tasks were rerun after the fixes, and passing tasks were kept.
 
-Still failing: intents 5, 15, 20, 21, 22. Intent 21 is a malformed tool call from the model. The others have not been diagnosed yet.
+Still failing: intents 5, 15, 20, 21, 22. Intent 21 is a malformed tool call from the model. Intents 5, 15 and 20 ask for dishes that a name search of the dataset does not find in open restaurants of that city. The agent says so, but the script still counts a fail. Intent 22 passed when run again by hand.
 
 ## One failure and the fix
 
@@ -57,3 +57,5 @@ The model sometimes produced tool arguments that were not valid JSON, which fail
 ## AI usage log
 
 Claude (Anthropic) wrote most of the code and these documents, step by step in chat. I ran the commands, tested the app, set up Neon, Vercel and Groq, and reported errors. The Genie agent runs on Groq gpt-oss models.
+
+
