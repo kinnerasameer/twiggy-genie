@@ -27,7 +27,7 @@ function buildServer(user: any) {
   server.registerTool("search_restaurants", {
     description: "Find open restaurants in the user's city with dishes that are safe for the user's diet and allergens. Prices are in rupees.",
     inputSchema: {
-      cuisine: z.string().optional(), veg: z.boolean().optional(), maxPrice: z.number().int().optional(),
+      dish: z.string().optional().describe("Word in the dish name, e.g. biryani"), cuisine: z.string().optional().describe("Only if the user names a cuisine"), veg: z.boolean().optional(), maxPrice: z.number().int().optional(),
       minRating: z.number().optional(), maxEta: z.number().int().optional(), minSpice: z.number().int().optional(),
     },
     outputSchema: {
@@ -106,3 +106,4 @@ export async function POST(req: Request) {
   await buildServer(user).connect(transport);
   return transport.handleRequest(req);
 }
+

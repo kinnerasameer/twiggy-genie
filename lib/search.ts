@@ -1,7 +1,7 @@
 import { db } from "@/lib/db";
 
 type User = { city: string; diet: string; allergens: string[]; lat: number; lng: number };
-export type Filters = { cuisine?: string; veg?: boolean; maxPrice?: number; minRating?: number; maxEta?: number; minSpice?: number };
+export type Filters = { cuisine?: string; veg?: boolean; maxPrice?: number; minRating?: number; maxEta?: number; minSpice?: number; dish?: string };
 
 export async function searchDishes(user: User, f: Filters) {
   const blocked = user.allergens.map((a) => a.toLowerCase().replace(/s+$/, ""));
@@ -22,13 +22,16 @@ export async function searchDishes(user: User, f: Filters) {
          AND (NOT $7::boolean OR d.veg_type = 'veg')
          AND ($8::int IS NULL OR d.price <= $8)
          AND ($9::real IS NULL OR r.rating >= $9)
-         AND ($10::int IS NULL OR d.spice_level >= $10)
+         AND ($10::int IS NULL OR d.spice_level >= $10) AND ($12::text IS NULL OR d.name ILIKE $12)
      ) x
      WHERE ($11::int IS NULL OR eta_minutes <= $11)
      ORDER BY rating DESC, price LIMIT 500`,
     [user.lat, user.lng, user.city, user.diet, blocked, f.cuisine ?? null, f.veg ?? false,
-     f.maxPrice ?? null, f.minRating ?? null, f.minSpice ?? null, f.maxEta ?? null]
+     f.maxPrice ?? null, f.minRating ?? null, f.minSpice ?? null, f.maxEta ?? null, f.dish ? `%${f.dish}%` : null]
   );
   return rows;
 }
+
+
+
 
