@@ -27,10 +27,11 @@ export async function searchDishes(user: User, f: Filters) {
      WHERE ($11::int IS NULL OR eta_minutes <= $11)
      ORDER BY rating DESC, price LIMIT 500`,
     [user.lat, user.lng, user.city, user.diet, blocked, f.cuisine ?? null, f.veg ?? false,
-     f.maxPrice ?? null, f.minRating ?? null, f.minSpice ?? null, f.maxEta ?? null, f.dish ? (/dessert|sweet/i.test(f.dish) ? "brownie|custard|gulab|rasmalai|chikki" : f.dish.replace(/[^a-z0-9 ]/gi, "")) : null]
+     f.maxPrice ?? null, f.minRating ?? null, f.minSpice ?? null, f.maxEta ?? null, f.dish ? (/dessert|sweet/i.test(f.dish) ? "brownie|custard|gulab|rasmalai|chikki" : f.dish.replace(/[^a-z0-9 ]/gi, "").replace(/biriyani|biriani|briyani/gi, "biryani")) : null]
   );
   return rows;
 }
+
 
 
 
