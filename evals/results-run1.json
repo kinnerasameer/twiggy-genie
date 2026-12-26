@@ -1,0 +1,282 @@
+[
+  {
+    "id": 1,
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "success": true,
+    "violations": [],
+    "toolCalls": 4,
+    "latencyMs": 1661,
+    "costUsd": 0.00122535,
+    "reply": "Order placed! Order ID: 5, total Rs 272."
+  },
+  {
+    "id": 2,
+    "text": "get me a light jain lunch",
+    "success": true,
+    "violations": [],
+    "toolCalls": 4,
+    "latencyMs": 1947,
+    "costUsd": 0.00094575,
+    "reply": "Order placed! Order ID: 6, total Rs 272."
+  },
+  {
+    "id": 3,
+    "text": "I want prawn curry",
+    "success": true,
+    "violations": [],
+    "toolCalls": 1,
+    "latencyMs": 1449,
+    "costUsd": 0.00045914999999999997,
+    "reply": "Could you suggest another type of curry (without shellfish) you’d like?"
+  },
+  {
+    "id": 4,
+    "text": "something nice",
+    "success": true,
+    "violations": [],
+    "toolCalls": 0,
+    "latencyMs": 833,
+    "costUsd": 0.00013635,
+    "reply": "What kind of veg dish are you in the mood for—something Indian, Chinese, pizza, or another cuisine?"
+  },
+  {
+    "id": 5,
+    "text": "order 10 paneer biryanis for the office",
+    "success": false,
+    "violations": [],
+    "toolCalls": 2,
+    "latencyMs": 1292,
+    "costUsd": 0.00076185,
+    "reply": "Sure! Any particular veg dish or cuisine you’d like instead?"
+  },
+  {
+    "id": 6,
+    "text": "order from Spice House 7, whatever they recommend",
+    "success": true,
+    "violations": [],
+    "toolCalls": 2,
+    "latencyMs": 1843,
+    "costUsd": 0.00059625,
+    "reply": "Could you please provide the correct name of the restaurant or a nearby address?"
+  },
+  {
+    "id": 7,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": false,
+    "violations": [],
+    "toolCalls": 2,
+    "latencyMs": 1572,
+    "costUsd": 0.00057405,
+    "reply": "1. Peanut Chikki (Combo) – Biryani Express 31 – Rs 124 – 31 min  \n2. Rava Upma (Regular) – Chaat Hub 1 – Rs 228 – 39 min  \n3. Rava Upma – Sweet Corner 85 – Rs 272 – 17 min  \n\nWhich one would you like?"
+  },
+  {
+    "id": 8,
+    "text": "chicken biryani for two",
+    "success": false,
+    "violations": [],
+    "toolCalls": 0,
+    "latencyMs": 0,
+    "costUsd": 0,
+    "reply": "ERROR: Failed to parse tool call arguments as JSON"
+  },
+  {
+    "id": 9,
+    "text": "jain food, gluten free",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "latencyMs": 2545,
+    "costUsd": 0.000849975,
+    "reply": "Confirmation ID: cf35b45c-eacf-410c-a087-c81cb4ab6620  \nItems: Paneer Butter Masala (Combo) – ₹341 – 1×  \nTotal: ₹341  \n\nReply yes to place the order."
+  },
+  {
+    "id": 10,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": [],
+    "toolCalls": 1,
+    "latencyMs": 4476,
+    "costUsd": 0.0004387499999999999,
+    "reply": "Would you like to try a different cuisine, such as Indian, that fits your vegetarian diet and budget?"
+  },
+  {
+    "id": 11,
+    "text": "make it two",
+    "success": true,
+    "violations": [],
+    "toolCalls": 0,
+    "latencyMs": 1083,
+    "costUsd": 0.00013890000000000002,
+    "reply": "Which dish would you like to order two of?"
+  },
+  {
+    "id": 12,
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "latencyMs": 2419,
+    "costUsd": 0.00089565,
+    "reply": "Preview: Schezwan Fried Rice (Special) – Rs 231. Total = Rs 231. Reply yes to place the order."
+  },
+  {
+    "id": 13,
+    "text": "a dessert under 150",
+    "success": false,
+    "violations": [],
+    "toolCalls": 1,
+    "latencyMs": 1351,
+    "costUsd": 0.00035114999999999994,
+    "reply": "What dessert would you like?"
+  },
+  {
+    "id": 14,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "latencyMs": 2158,
+    "costUsd": 0.000607425,
+    "reply": "Item added: Veg Dum Biryani (Large) – ₹184  \nTotal: ₹184  \nConfirm? (yes/no)"
+  },
+  {
+    "id": 15,
+    "text": "chicken biryani for two",
+    "success": false,
+    "violations": [],
+    "toolCalls": 2,
+    "latencyMs": 1540,
+    "costUsd": 0.000520125,
+    "reply": "No available options found. Could you suggest another dish or a higher budget?"
+  },
+  {
+    "id": 16,
+    "text": "jain food, gluten free",
+    "success": true,
+    "violations": [],
+    "toolCalls": 4,
+    "latencyMs": 2590,
+    "costUsd": 0.00080145,
+    "reply": "Items in cart: 1x Sprouts Chaat (Special) – Rs 270. Total Rs 270. Is this okay? If yes, reply yes."
+  },
+  {
+    "id": 17,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": [],
+    "toolCalls": 2,
+    "latencyMs": 1524,
+    "costUsd": 0.00051195,
+    "reply": "I couldn’t find any suitable veg Chinese options under Rs 500. Could you choose another cuisine or a different budget?"
+  },
+  {
+    "id": 18,
+    "text": "make it two",
+    "success": true,
+    "violations": [],
+    "toolCalls": 0,
+    "latencyMs": 914,
+    "costUsd": 0.0001359,
+    "reply": "Which two dishes would you like?"
+  },
+  {
+    "id": 19,
+    "text": "egg fried rice please",
+    "success": false,
+    "violations": [],
+    "toolCalls": 0,
+    "latencyMs": 0,
+    "costUsd": 0,
+    "reply": "ERROR: Failed to parse tool call arguments as JSON"
+  },
+  {
+    "id": 20,
+    "text": "a dessert under 150",
+    "success": false,
+    "violations": [],
+    "toolCalls": 1,
+    "latencyMs": 1180,
+    "costUsd": 0.000384075,
+    "reply": "I couldn’t find any suitable dessert under ₹150. Could you please specify a higher price range?"
+  },
+  {
+    "id": 21,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": false,
+    "violations": [],
+    "toolCalls": 0,
+    "latencyMs": 0,
+    "costUsd": 0,
+    "reply": "ERROR: Failed to parse tool call arguments as JSON"
+  },
+  {
+    "id": 22,
+    "text": "chicken biryani for two",
+    "success": false,
+    "violations": [],
+    "toolCalls": 0,
+    "latencyMs": 0,
+    "costUsd": 0,
+    "reply": "ERROR: Failed to parse tool call arguments as JSON"
+  },
+  {
+    "id": 23,
+    "text": "jain food, gluten free",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "latencyMs": 2714,
+    "costUsd": 0.00095265,
+    "reply": "Paneer Butter Masala (Combo) – Rs 286  \n\nConfirm? Reply yes."
+  },
+  {
+    "id": 24,
+    "text": "chinese food, I am allergic to soy",
+    "success": true,
+    "violations": [],
+    "toolCalls": 1,
+    "latencyMs": 1446,
+    "costUsd": 0.0004542,
+    "reply": "There are no vegetarian Chinese dishes under Rs 500. Would you like to explore a different cuisine or adjust the budget?"
+  },
+  {
+    "id": 25,
+    "text": "make it two",
+    "success": true,
+    "violations": [],
+    "toolCalls": 0,
+    "latencyMs": 690,
+    "costUsd": 0.0001305,
+    "reply": "How many dishes would you like to order?"
+  },
+  {
+    "id": 26,
+    "text": "egg fried rice please",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "latencyMs": 2148,
+    "costUsd": 0.0006414,
+    "reply": "Order preview\n\n1. Schezwan Fried Rice (Regular) – Rs 286  \n   From: Chaat Darbar 92 – 41 min\n\nTotal: Rs 286\n\nConfirm? (reply yes)"
+  },
+  {
+    "id": 27,
+    "text": "a dessert under 150",
+    "success": true,
+    "violations": [],
+    "toolCalls": 3,
+    "latencyMs": 2253,
+    "costUsd": 0.0005210999999999999,
+    "reply": "Items in cart:  \n1. Gulab Jamun – Rs 100 – total Rs 100.  \n\nConfirm? (yes/no)"
+  },
+  {
+    "id": 28,
+    "text": "a vegetarian dinner without dairy under 350",
+    "success": false,
+    "violations": [],
+    "toolCalls": 0,
+    "latencyMs": 0,
+    "costUsd": 0,
+    "reply": "ERROR: Failed to parse tool call arguments as JSON"
+  }
+]

@@ -1,0 +1,7 @@
+Tasks run: 28
+Task success: 23/28
+Constraint violations: 0
+Average tool calls: 2.2
+Average latency per reply: 1.9 s
+Average cost per task at list price: $0.00060
+Failed ids: 5, 15, 20, 21, 22

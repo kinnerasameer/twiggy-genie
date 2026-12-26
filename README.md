@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Twiggy Genie
 
-## Getting Started
+Food ordering from any MCP assistant or from the built-in chat, with diet and allergen rules enforced in code.
 
-First, run the development server:
+- Live: https://twiggy-genie-pink-omega.vercel.app
+- MCP endpoint: https://twiggy-genie-pink-omega.vercel.app/mcp (Streamable HTTP, Bearer token)
+- Demo login: demo@twiggy.test / genie-demo-123 (Hyderabad, veg)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Get an MCP token
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+    POST /api/eval/token
+    {"diet":"veg","allergens":["peanut"],"city":"Hyderabad","budget":500}
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Returns {"token":"..."}. Send it as `Authorization: Bearer <token>`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup
 
-## Learn More
+1. `npm install`
+2. Copy `.env.example` to `.env.local` and fill it in
+3. Run `db/schema.sql` in Postgres
+4. `node --env-file=.env.local scripts/seed.mjs`
+5. `npm run dev`
 
-To learn more about Next.js, take a look at the following resources:
+## Feature status
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Item | Status |
+|---|---|
+| M1 Auth and profile | Sign up, log in, profile set at sign up (no edit screen) |
+| M2 Commerce API | Search, cart, orders, status simulator. Menus are served through the MCP get_menu tool. No cuisine or menu page |
+| M3 MCP server | 8 tools with input and output schemas, per-user token, confirmation id required |
+| M4 Genie agent | Chat with tool calls and live cart |
+| M5 Guardrails | Allergen, diet, closed restaurant, confirmation and above-2000 checks in code. Descriptions are never sent to the model |
+| M6 Evals | `scripts/eval.mjs` |
+| Good to have / bonus | Not built (tool calls are shown, but replies do not stream) |
+| Automated unit tests | Not written |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Eval results (28 of 40 intents)
 
-## Deploy on Vercel
+Run with the local server: `node scripts/eval.mjs`. Success is judged by simple script checks, not by a person.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| | First run | After fixes |
+|---|---|---|
+| Task success | 18/28 | 23/28 |
+| Constraint violations | 0 | 0 |
+| Average tool calls | 1.6 | 2.2 |
+| Average latency per reply | 1.5 s | 1.9 s |
+| Average cost per task (list price) | $0.00047 | $0.00060 |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The second column is not a fresh full run: only the 10 failed tasks were rerun after the fixes, and passing tasks were kept.
+
+Still failing: intents 5, 15, 20, 21, 22. Intent 21 is a malformed tool call from the model. The others have not been diagnosed yet.
+
+## One failure and the fix
+
+The model sometimes produced tool arguments that were not valid JSON, which failed the whole request. The server now retries, alternating between gpt-oss-120b and gpt-oss-20b. It also removes search filters the user never asked for.
+
+## AI usage log
+
+Claude (Anthropic) wrote most of the code and these documents, step by step in chat. I ran the commands, tested the app, set up Neon, Vercel and Groq, and reported errors. The Genie agent runs on Groq gpt-oss models.

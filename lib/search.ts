@@ -22,15 +22,16 @@ export async function searchDishes(user: User, f: Filters) {
          AND (NOT $7::boolean OR d.veg_type = 'veg')
          AND ($8::int IS NULL OR d.price <= $8)
          AND ($9::real IS NULL OR r.rating >= $9)
-         AND ($10::int IS NULL OR d.spice_level >= $10) AND ($12::text IS NULL OR d.name ILIKE $12)
+         AND ($10::int IS NULL OR d.spice_level >= $10) AND ($12::text IS NULL OR d.name ~* $12)
      ) x
      WHERE ($11::int IS NULL OR eta_minutes <= $11)
      ORDER BY rating DESC, price LIMIT 500`,
     [user.lat, user.lng, user.city, user.diet, blocked, f.cuisine ?? null, f.veg ?? false,
-     f.maxPrice ?? null, f.minRating ?? null, f.minSpice ?? null, f.maxEta ?? null, f.dish ? `%${f.dish}%` : null]
+     f.maxPrice ?? null, f.minRating ?? null, f.minSpice ?? null, f.maxEta ?? null, f.dish ? (/dessert|sweet/i.test(f.dish) ? "brownie|custard|gulab|rasmalai|chikki" : f.dish.replace(/[^a-z0-9 ]/gi, "")) : null]
   );
   return rows;
 }
+
 
 
 
