@@ -46,14 +46,14 @@ Call place_order only after that yes. If the total is above 2000, ask the user t
 
   const added: any[] = [];
   const steps: string[] = [];
-  const newPreviews = new Set<string>();
+  const newPreviews = new Set<string>(); let placed = "";
   try {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 7; i++) { if (placed) { added.push({ role: "assistant", content: placed }); break; }
       const m = await askModel({
         model: "openai/gpt-oss-120b", reasoning_effort: "low", tools,
         messages: [{ role: "system", content: system }, ...history, ...added],
       });
-      added.push({ role: "assistant", content: m.content ?? "", ...(m.tool_calls && { tool_calls: m.tool_calls }) });
+      added.push({ role: "assistant", content: (m.content ?? "").replaceAll("**", ""), ...(m.tool_calls && { tool_calls: m.tool_calls }) });
       if (!m.tool_calls) break;
       for (const call of m.tool_calls) {
         const name = call.function.name;
@@ -72,7 +72,7 @@ Call place_order only after that yes. If the total is above 2000, ask the user t
           }
           const res: any = await mcp.callTool({ name, arguments: args });
           text = res.content[0].text;
-          if (name === "preview_order" && !res.isError) newPreviews.add(JSON.parse(text).confirmationId);
+          if (name === "preview_order" && !res.isError) newPreviews.add(JSON.parse(text).confirmationId); if (name === "place_order" && !res.isError) { const o = JSON.parse(text); placed = `Order placed! Order ID: ${o.orderId}, total Rs ${o.total}.`; }
         } catch (e) {
           text = (e as Error).message;
         }
@@ -88,6 +88,7 @@ Call place_order only after that yes. If the total is above 2000, ask the user t
     await mcp.close();
   }
 }
+
 
 
 
