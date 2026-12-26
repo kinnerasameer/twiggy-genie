@@ -61,6 +61,11 @@ Call place_order only after that yes. If the total is above 2000, ask the user t
         try {
           const args = JSON.parse(call.function.arguments || "{}");
           for (const k of Object.keys(args)) if (args[k] === null) delete args[k];
+          const asked = messages.filter((m: any) => m.role === "user").map((m: any) => m.content).join(" ").toLowerCase();
+          if (args.cuisine && !asked.includes(String(args.cuisine).toLowerCase())) delete args.cuisine;
+          if (!/rating|rated|star|best|top/.test(asked)) delete args.minRating;
+          if (!/min|fast|quick|soon|hour/.test(asked)) delete args.maxEta;
+          call.function.arguments = JSON.stringify(args);
           if (name === "place_order") {
             args.confirmLargeOrder = /confirm large order/i.test(said);
             if (!YES.test(said) || newPreviews.has(args.confirmationId)) throw new Error("Blocked: show the preview and wait for the user to say yes");
@@ -83,6 +88,7 @@ Call place_order only after that yes. If the total is above 2000, ask the user t
     await mcp.close();
   }
 }
+
 
 
 
